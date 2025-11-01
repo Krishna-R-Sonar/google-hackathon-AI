@@ -1,7 +1,7 @@
 # **DocMind AI**  
 **Understand any code or API doc in seconds — with AI, right in your browser.**
 
-![DocMind AI]  
+DocMind AI  
 *Explain, Summarize, Translate, Generate Examples — all with one click.*
 
 ## Features
@@ -63,7 +63,7 @@ cd google-hackathon-AI
 ## Project Structure
 
 ```
-docmind-ai/
+google-hackathon-AI/
 ├── background.js        → Handles context menus, AI calls
 ├── content.js           → Extracts selected/page text
 ├── popup.html/js        → Main user interface
@@ -127,6 +127,4 @@ Now, **no one has to.** 💙
 
 > **DocMind AI** — *Because reading the docs shouldn't feel like decoding alien script.*
 
-```
-Would you like me to add a **simple Mermaid architecture diagram** (showing how data flows between popup → background → Gemini API → UI)? It makes your README visually stand out on GitHub.
 ```
