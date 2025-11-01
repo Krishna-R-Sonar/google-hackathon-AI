@@ -1,0 +1,222 @@
+<!-- popup.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AI Docs Assistant</title>
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        min-width: 500px;
+        min-height: 400px;
+        padding: 20px;
+        background-color: #f5f7fa;
+        margin: 0;
+      }
+
+      h2 {
+        color: #1a202c;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0 0 20px;
+      }
+
+      .options {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      select, button {
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      select {
+        border: 1px solid #d1d5db;
+        background-color: #fff;
+        flex: 1;
+        min-width: 150px;
+      }
+
+      select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      }
+
+      button {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+      }
+
+      button:hover {
+        background-color: #2563eb;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      #copy-btn {
+        background-color: #10b981;
+      }
+
+      #copy-btn:hover {
+        background-color: #059669;
+      }
+
+      #speech-start-btn {
+        background-color: #8b5cf6;
+      }
+
+      #speech-start-btn:hover {
+        background-color: #7c3aed;
+      }
+
+      #speech-pause-btn {
+        background-color: #f59e0b;
+      }
+
+      #speech-pause-btn:hover {
+        background-color: #d97706;
+      }
+
+      #settings-btn {
+        background-color: #6b7280;
+      }
+
+      #settings-btn:hover {
+        background-color: #4b5563;
+      }
+
+      #custom-prompt {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        background-color: #fff;
+        transition: all 0.2s ease;
+      }
+
+      #custom-prompt:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      }
+
+      #send-btn {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+      }
+
+      #send-btn:hover {
+        background-color: #2563eb;
+      }
+
+      #result {
+        margin-top: 20px;
+        padding: 15px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background-color: #fff;
+        min-height: 200px;
+        max-height: 400px;
+        overflow-y: auto;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: #374151;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      #result ul {
+        padding-left: 20px;
+        margin: 0;
+      }
+
+      #result li {
+        margin-bottom: 8px;
+      }
+
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 200px;
+      }
+
+      .loader {
+        border: 5px solid #e5e7eb;
+        border-top: 5px solid #3b82f6;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 0.8s linear infinite;
+      }
+
+      .status-message {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: #dc2626;
+        display: none;
+      }
+
+      .status-message.success {
+        color: #10b981;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>AI Docs Assistant</h2>
+
+    <div class="options">
+      <select id="ai-mode">
+        <option value="summarizeDocs">Summarize Docs</option>
+        <option value="explainCode">Explain Code</option>
+        <option value="rewriteELI5">Rewrite ELI5</option>
+        <option value="translate">Translate</option>
+        <option value="generateExample">Generate Example</option>
+      </select>
+      <button id="process">Process Page Content</button>
+      <button id="copy-btn">Copy Result</button>
+      <button id="speech-start-btn">Start Speech</button>
+      <button id="speech-pause-btn">Pause Speech</button>
+      <button id="settings-btn">Settings</button>
+    </div>
+
+    <div class="form-group">
+      <label for="custom-prompt">Custom Prompt:</label>
+      <input type="text" id="custom-prompt" placeholder="Enter your custom prompt..." />
+      <button id="send-btn">Send</button>
+    </div>
+
+    <div id="result">
+      Select a mode and click 'Process Page Content' to generate a result.
+    </div>
+    <div id="status-message" class="status-message"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
